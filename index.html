@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR U SAYANGGG 💓</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #2d1b14, #4e342e);
+  color: white;
+}
+
+.center { text-align: center; margin-top: 80px; }
+.hidden { display: none; }
+
+.gift {
+  font-size: 90px;
+  cursor: pointer;
+  animation: bounce 1s infinite;
+}
+@keyframes bounce {
+  50% { transform: translateY(-10px); }
+}
+
+.balloon {
+  width: 80px;
+  height: 110px;
+  background: radial-gradient(circle at 30% 30%, #a1887f, #3e2723);
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+  margin: 40px auto;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.balloon::after {
+  content:'';
+  position:absolute;
+  bottom:-20px;
+  left:50%;
+  width:2px;
+  height:30px;
+  background:white;
+  transform:translateX(-50%);
+}
+
+.pop { animation: pop 0.3s forwards; }
+@keyframes pop { to { transform: scale(1.5); opacity:0;} }
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  left: 50%;
+  animation: explode 1s forwards;
+}
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.card {
+  max-width: 600px;
+  margin: 30px auto;
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 20px;
+  animation: fadeIn 1s ease;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+video, img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.title {
+  border:1px solid white;
+  padding:8px;
+  border-radius:10px;
+  margin-top:10px;
+  text-align:center;
+}
+
+#typing {
+  margin-top:15px;
+  line-height:1.7;
+  white-space: pre-line;
+}
+
+button {
+  padding: 10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#6d4c41;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="giftPage" class="center">
+  <div class="gift" onclick="openGift()">🎁</div>
+  <p>klik ini sayanggg 💓</p>
+</div>
+
+<div id="balloonPage" class="hidden center">
+  <p id="balloonText">dari pisces boy sayanggg 🎈</p>
+  <div id="balloonContainer"></div>
+</div>
+
+<div id="textPage" class="hidden center">
+  <h1>🎂 23 🎂</h1>
+  <button onclick="showFinal()">lanjut</button>
+</div>
+
+<div id="finalPage" class="hidden">
+  <div class="card">
+
+    <video controls>
+      <source src="lagu.mp4">
+    </video>
+
+    <div class="grid">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+      <img src="foto4.jpg">
+    </div>
+
+    <div class="title">from your pisces boy 💓</div>
+
+    <div id="typing"></div>
+
+  </div>
+</div>
+
+<audio id="popSound">
+  <source src="balon.mp3">
+</audio>
+
+<audio id="bgMusic" loop>
+  <source src="lagu.mp3">
+</audio>
+
+<script>
+let count = 23;
+
+/* START */
+function openGift(){
+  giftPage.classList.add('hidden');
+  balloonPage.classList.remove('hidden');
+
+  let music = document.getElementById('bgMusic');
+  music.volume = 0.3;
+  music.play();
+
+  showBalloon();
+}
+
+/* COUNTDOWN BALLOON */
+function showBalloon(){
+  const container = document.getElementById('balloonContainer');
+  container.innerHTML = '';
+
+  let b = document.createElement('div');
+  b.classList.add('balloon');
+  b.innerText = count;
+
+  b.onclick = () => {
+    b.classList.add('pop');
+
+    let sound = document.getElementById('popSound');
+    sound.currentTime = 0;
+    sound.play();
+
+    createConfetti();
+
+    count--;
+
+    if(count >= 1){
+      setTimeout(()=>{
+        document.getElementById('balloonText').innerText = "sebentar lagi " + count + " 💓";
+        showBalloon();
+      },400);
+    } else {
+      setTimeout(()=>{
+        balloonPage.classList.add('hidden');
+        textPage.classList.remove('hidden');
+      },500);
+    }
+  }
+
+  container.appendChild(b);
+}
+
+/* CONFETTI */
+function createConfetti(){
+  for(let i=0;i<25;i++){
+    let c=document.createElement('div');
+    c.classList.add('confetti');
+
+    let x=(Math.random()*300-150)+'px';
+    let y=(Math.random()*300-150)+'px';
+
+    c.style.setProperty('--x',x);
+    c.style.setProperty('--y',y);
+    c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1000);
+  }
+}
+
+/* TEXT */
+const text = `selamat memasuki usia 23 tahun sayangkuu 💓💓💓💓 
+
+  tanggal 27 maret tepatnyaa hari ini, 
+  hari ini bicara bukan cuma tentang bertambahnya usia kamu, 
+  tapi tentang bertambahnya cerita, perjuangan, dan semua hal yang sudah kamu lewati sampai sejauh ini. 
+  dan aku bersyukur karena akuu bisa hadir jadi sejarah dan perjuangan kamu serta dipilih untuk jadi bagian dari hidup kamu. 
+  aku bangga sama apa yang udah kamu capai sampai saat ini. 
+
+  aku mauu bilang terima kasih ya sudah hadir di hidup aku. 
+  terima kasih sudah jadi seseorang yg begitu penting, 
+  yg selalu punya tempat di hati aku. 
+  terima kasih untuk semua perhatian, kesabaran, dan kasih sayang yg kamu kasih, bahkan di saat aku masih banyak kurangnya. 
+
+  kehadiran kamu bukan hal yg biasa buat aku. 
+  kamu adalah alasan aku belajar jadi lebih baik, belajar lebih menghargai, dan belajar mencintai dengan cara yg lebih dewasa. 
+
+  di usia kamu yang sekarang, 
+  aku berharap kamu selalu diberi kesehatan, ketenangan, dan kebahagiaan dalam setiap langkah kamu. 
+  semoga semua impian kamu perlahan tercapai, semua usaha kamu dibalas dengan hasil terbaik, dan kamu selalu dikelilingi hal-hal baik. 
+
+  aku berharap semoga aku masih bisa terus ada di setiap perjalanan kamu ke depan. 
+  menemani kamu, mendukung kamu, dan jadi seseorang yang bisa kamu andalkan, bukan cuma hari ini, tapi di hari-hari berikutnya. 
+
+  terima kasih sudah jadi kamu.
+  dan terima kasih sudah jadi bagian terindah dalam hidup aku.
+
+  aku sayang kamu, hari ini, besok, dan seterusnya. 
+
+  LOVEE U SAYANGGKU, MYY BUBU, MYY LOVE, MY STOBELII, MY PARTNER 💓💓💓💓💓`;
+
+// typing tetap sama
+function typeText(){
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      document.getElementById('typing').innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing,40);
+    }
+  }
+  typing();
+}
+
+function showFinal(){
+  textPage.classList.add('hidden');
+  finalPage.classList.remove('hidden');
+  typeText();
+}
+</script>
+
+</body>
+</html>
